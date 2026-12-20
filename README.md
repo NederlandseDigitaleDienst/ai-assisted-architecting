@@ -243,8 +243,12 @@ request van een collega naleest.
 - **`normalize` heeft de Archi-engine nodig** (ongeveer 165 MB, eenmalig).
   Archi levert die voor macOS (Intel en Apple Silicon) en voor 64-bit x86 op
   Linux en Windows. Op andere platforms installeer je Archi zelf en wijs je hem
-  aan met de omgevingsvariabele `ARCHI_APP`. Alle andere commando's werken
-  zonder Archi.
+  aan met de omgevingsvariabele `ARCHI_APP`. Op headless Linux (CI, servers)
+  heeft Archi een virtueel scherm nodig: `xvfb-run -a archi normalize`. De
+  engine komt van GitHub (`archimatetool/archi.io`); in een omgeving die dat
+  blokkeert, zoals een afgeschermde cloudsandbox, normaliseer je elders,
+  bijvoorbeeld in een CI-workflow (zie `.github/workflows/engine-e2e.yml` voor
+  een werkend recept). Alle andere commando's werken zonder Archi.
 - **Automatische layout is een startpunt.** `add-view` plaatst elementen in een
   raster of in clusters; bij grotere views schuif je in Archi nog wat bij.
 - **Niet alles wordt gerenderd.** Sketch- en canvasviews, afbeeldingen en eigen

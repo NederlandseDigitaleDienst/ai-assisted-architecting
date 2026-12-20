@@ -13,6 +13,10 @@ onder 1.0 ligt, kan een minor-versie gedrag veranderen; dat staat dan onder
 - De README legt uit hoe je de plugin in `.claude/settings.json` van een project
   aanzet, zodat iedereen die eraan werkt hem krijgt. Deze repository doet dat
   zelf ook.
+- README en de skills `nldd-archi-model` en `nldd-archi-view` leggen uit dat
+  `normalize` op headless Linux `xvfb-run` nodig heeft, en dat je normaliseren
+  overslaat en elders doet (lokaal of in CI) als de Archi-engine niet op te
+  halen is, bijvoorbeeld in een afgeschermde cloudsandbox.
 
 ## [0.4.0] - 2026-10-05
 
