@@ -60,7 +60,8 @@ selectie geeft een foutmelding in plaats van een lege view.
 ## Na het genereren
 
 1. `archi validate` (draait ook automatisch bij het opslaan door de CLI).
-2. `archi normalize` vóór commit.
+2. `archi normalize` vóór commit (zie `nldd-archi-model` voor als de engine
+   niet beschikbaar is).
 3. `archi render`, zodat de nieuwe view ook als Mermaid en HTML op schijf
    staat als het project die committeert.
 4. Moet een element in de nieuwe view doorklikken naar een andere view of

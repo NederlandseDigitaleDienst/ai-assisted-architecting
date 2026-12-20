@@ -59,9 +59,14 @@ De CLI werkt op elk native `.archimate`-bestand. Het model wordt gevonden via
    aangemaakt, zodat een tikfout geen nieuwe map oplevert.
 3. `archi validate`. Moet schoon zijn; waarschuwingen over property-keys los
    je op in de conventielijst of door de key aan te passen.
-4. `archi normalize`. Aanbevolen vóór commit: Archi serialiseert canoniek en
-   houdt de diff klein. Vereist een Archi-installatie; `archi` haalt de engine
-   bij het eerste gebruik zelf op (of expliciet met `archi setup`).
+4. `archi normalize`. Aanbevolen vóór commit: Archi serialiseert canoniek,
+   houdt de diff klein en bevestigt dat Archi het bestand laadt. Vereist de
+   Archi-engine; `archi` haalt die bij het eerste gebruik zelf op (of
+   expliciet met `archi setup`). Op headless Linux is een virtueel scherm
+   nodig: `xvfb-run -a archi normalize`. Kan de engine niet worden opgehaald
+   (afgeschermd netwerk, zoals een cloudsandbox), sla deze stap dan over en
+   meld dat; normaliseren kan later lokaal of in CI, als het project daarvoor
+   een workflow heeft. Niet blijven proberen.
 5. `archi render`. Ververst de gerenderde views (Mermaid en HTML) als het
    project die committeert.
 
